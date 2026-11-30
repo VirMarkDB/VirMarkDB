@@ -4,5 +4,6 @@
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=2G
 
+module load nextflow/26.04.4
 
 nextflow run main.nf -profile conda,abims -resume

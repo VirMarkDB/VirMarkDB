@@ -20,3 +20,4 @@ website/*.utf8.md
 work
 .nextflow*
 conda-cache/
+*.log
