@@ -44,7 +44,6 @@ workflow DATABASE_GENERATION {
         .filter { it.Source != 'PRIVATE' }
         .map { it.virus_id }
         .unique()
-        .take(500)
         .collate(params.genome_batch_size.toInteger())
         .toList()
         .flatMap { batches -> batches.withIndex().collect { ids, i -> tuple(i + 1, ids) } }
