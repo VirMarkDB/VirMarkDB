@@ -35,6 +35,15 @@ nextflow run main.nf -profile conda --run_statistics false -resume
 `main.nf` is the pipeline entry point. Scheduler and software environments are
 controlled by Nextflow profiles, not nested `sbatch` or `module load` calls.
 
+To submit the Nextflow launcher to Slurm, run from the project root with Nextflow
+and Micromamba available in your environment:
+
+```bash
+sbatch launch.sbatch
+# Optional pipeline arguments:
+sbatch launch.sbatch --run_statistics false
+```
+
 Subworkflows exchange task outputs directly rather than reading published
 folders. Generation emits the database, manifest, marker map and genome-marker
 map. Assessment emits analysis and cluster results. Statistics emits its
