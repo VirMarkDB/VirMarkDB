@@ -28,6 +28,9 @@ nextflow run main.nf -profile conda -resume
 nextflow run main.nf -profile conda --run_assessment \
   --nr_database /shared/bank/nr/blast/nr -resume
 
+# ABiMS profile supplies the local BLAST NR database prefix.
+nextflow run main.nf -profile abims,conda --run_assessment -resume
+
 # Generate the database without statistics.
 nextflow run main.nf -profile conda --run_statistics false -resume
 ```
