@@ -6,4 +6,4 @@
 
 module load nextflow/26.04.4
 
-nextflow run main.nf -profile conda,abims -ansi-log false -resume "$@"
+nextflow run main.nf -profile conda,abims -resume "$@"
