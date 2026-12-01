@@ -6,4 +6,5 @@
 
 module load nextflow/26.04.4
 
-nextflow run main.nf -profile conda,abims -resume
+# Plain text output for the Slurm log (no interactive progress display).
+nextflow run main.nf -profile conda,abims -ansi-log false -resume "$@"
