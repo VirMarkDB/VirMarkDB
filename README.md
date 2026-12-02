@@ -90,11 +90,11 @@ cover all manifest-eligible genomes, including those outside the current
 plots hardcoded for three viral groups. Website source files are not overwritten;
 tables and PDF/PNG figures are published in `output/statistics/analysis/`.
 
-## Automatic workflow diagrams
+## Workflow diagrams
 
-The pipeline keeps the native Nextflow `reports/dag.html` and automatically
-extracts `reports/dag.mmd` and renders `reports/virmarkdb-metro.svg` under
-`outdir`. Run `nextflow run main.nf -preview` to generate diagrams without
+The pipeline generates the native Nextflow `reports/dag.html` under `outdir`.
+Metro rendering is a separate manual step; Python and nf-metro are not required
+to run the pipeline. Run `nextflow run main.nf -preview` to generate a DAG without
 running the analyses; add `--run_assessment --nr_database /path/to/nr` to
 include the assessment branch.
 
@@ -106,18 +106,23 @@ nextflow run main.nf -preview --run_assessment --nr_database /preview/nr \
   --outdir output/workflow-preview
 ```
 
-Open `output/workflow-preview/reports/virmarkdb-metro.svg`. The NR path is a
+Open `output/workflow-preview/reports/dag.html`. The NR path is a
 placeholder used only in preview mode. Normal runs still require a real database
 and explicit `--run_assessment` to execute assessment.
 
-Install `nf-metro` with `pip install nf-metro` in the environment that launches
-Nextflow. Diagram rendering runs locally during shutdown after successful completion,
-including previews, once Nextflow has written its reports. Rendering messages
-appear in the terminal. If `nf-metro` is unavailable,
-the HTML and Mermaid files remain available. Disable automatic conversion with
-`--metro_map false`. The native DAG path can be set with `--dag_file`; use an
-HTML or MMD extension and prefer this option over `-with-dag` so the automatic
-renderer follows the same path.
+After the run or preview, optionally copy the DAG to a machine with Python and
+nf-metro installed (`python -m pip install nf-metro`) and run the standalone script:
+
+```bash
+python3 scripts/utils/render_metro.py output/reports/dag.html
+# Or render the separate preview:
+python3 scripts/utils/render_metro.py output/workflow-preview/reports/dag.html
+```
+
+The script writes `dag.mmd` and `virmarkdb-metro.svg` beside the input DAG.
+Add `--vertical` for the vertical layout. Without nf-metro, the script still
+extracts Mermaid from HTML. No analyses need to be rerun for rendering.
+The native DAG path can be set with `--dag_file` (HTML or MMD extension).
 
 ## Nextflow genome processing
 

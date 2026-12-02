@@ -91,7 +91,7 @@ def main():
     elif dag.suffix == ".mmd":
         source = dag
     else:
-        raise ValueError("Automatic metro rendering requires an HTML or MMD DAG")
+        raise ValueError("Metro rendering requires an HTML or MMD DAG")
 
     print(f"Mermaid diagram: {source}", flush=True)
     executable = shutil.which("nf-metro")
