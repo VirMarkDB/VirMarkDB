@@ -15,7 +15,7 @@ workflow DATABASE_GENERATION {
     main:
 
 
-    inputs = Channel.fromPath(params.general_input, checkIfExists: true)
+    inputs = channel.fromPath(params.general_input, checkIfExists: true)
     script_r = file("${params.scripts_generation}/generate_manifest.R")
 
     GENERATE_MANIFEST(inputs, script_r, params.ictv_version)
@@ -52,7 +52,7 @@ workflow DATABASE_GENERATION {
     DOWNLOAD_GENOMES(genome_batches_ncbi, COLLECT_REF.out.sources.first())
 
     // Private genomes are optional; do not invoke the process unless enabled.
-    private_files = Channel.empty()
+    private_files = channel.empty()
     if (params.private_genomes) {
         private_genomes = manifest
             .filter { it.Source == 'PRIVATE' }
